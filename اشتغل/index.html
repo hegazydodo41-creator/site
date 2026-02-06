@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى أميرتي سيلا</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* تأثير القلوب والبوسات الخلفية */
+        .floating-elements {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+        .element {
+            position: absolute; bottom: -50px;
+            animation: fly 5s linear infinite; opacity: 0;
+        }
+        @keyframes fly {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* تنسيق الأقسام */
+        section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            perspective: 1000px; /* لزوم تأثير الـ 3D */
+        }
+
+        /* تحويل الصور لكروت 3D احترافية */
+        .photo-box {
+            width: 280px;
+            height: 280px;
+            border-radius: 20px;
+            border: 3px solid #bc13fe;
+            box-shadow: 0 0 25px #bc13fe;
+            object-fit: cover;
+            margin-bottom: 20px;
+            
+            /* حالة الصورة قبل ما تظهر (مستخبية ومايلة) */
+            opacity: 0;
+            transform: rotateX(45deg) translateZ(-150px) scale(0.6);
+            transition: all 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* الكلاس اللي هيتضاف لما السكرول يوصل للصورة */
+        .reveal-3d {
+            opacity: 1 !important;
+            transform: rotateX(0deg) translateZ(0) scale(1) !important;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #bc13fe;
+            text-shadow: 0 0 10px #bc13fe;
+            margin: 10px 0;
+            /* حركة دخول الكلام */
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.8s ease-out 0.4s;
+        }
+
+        .reveal-3d + h2 {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        p {
+            font-size: 1.5rem;
+            max-width: 80%;
+            text-align: center;
+            color: #ffb6c1;
+            opacity: 0;
+            transition: 0.8s ease-out 0.6s;
+        }
+
+        .reveal-3d ~ p {
+            opacity: 1;
+        }
+
+        /* نبض خفيف عند الوقوف على الصورة */
+        .photo-box:hover { 
+            transform: scale(1.05) rotateY(10deg) !important; 
+            box-shadow: 0 0 40px #ff0055;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="floating-elements" id="elements"></div>
+
+    <section>
+        <img src="/بحبها/IMG-20260202-WA0012.jpg" class="photo-box">
+        <h2>سيلا.. حبيبتي</h2>
+        <p>أنتي أول فكرة في بالي لما أصحى، وآخر دعوة في صلاتي قبل ما أنام. ❤️</p>
+    </section>
+
+    <section>
+        <img src="/بحبها/IMG-20260131-WA0005.jpg" class="photo-box" style="border-color: #ff0055; box-shadow: 0 0 25px #ff0055;">
+        <h2>منبع الحنان</h2>
+        <p>في عيونك يا سيلا بلاقي الأمان اللي كنت بدور عليه طول عمري. 💋</p>
+    </section>
+
+    <section>
+        <img src="/بحبها/IMG-20260129-WA0061.jpg" class="photo-box">
+        <h2>ضحكتك حياة</h2>
+        <p>ضحكتك هي الموسيقى اللي بتخلي أيامي كلها فرح وتفاؤل. ✨</p>
+    </section>
+
+    <section>
+        <h2 style="opacity: 1; transform: none;">بحبك يا سيلا</h2>
+        <div style="font-size: 5rem; animation: pulse 2s infinite;">❤️😘💜</div>
+        <p style="opacity: 1;">هفضل أحبك لآخر نفس في عمري يا ملكة قلبي.</p>
+    </section>
+
+    <script>
+        // كود الـ Scroll Reveal عشان الحركات تشتغل لما تنزل
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal-3d');
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.photo-box').forEach((box) => observer.observe(box));
+
+        // كود القلوب والبوسات
+        const container = document.getElementById('elements');
+        const items = ['❤️', '💋', '💜', '😘', '🌸'];
+        function createItem() {
+            const item = document.createElement('div');
+            item.classList.add('element');
+            item.innerHTML = items[Math.floor(Math.random() * items.length)];
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.animationDuration = Math.random() * 3 + 2 + 's';
+            item.style.fontSize = Math.random() * 30 + 15 + 'px';
+            container.appendChild(item);
+            setTimeout(() => { item.remove(); }, 5000);
+        }
+        setInterval(createItem, 150);
+    </script>
+</body>
+</html>

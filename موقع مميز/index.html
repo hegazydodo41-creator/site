@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة من القلب</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 0;
+            background: linear-gradient(135deg, #0a001a, #000000, #1a000a); /* خلفية متدرجة عميقة */
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            overflow: hidden; /* عشان مافيش سكرول */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* تأثير النجوم المتوهجة في الخلفية */
+        .stars-background {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+            background: transparent;
+            animation: twinkle 60s linear infinite;
+        }
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0;
+            animation: star-fade 5s infinite ease-in-out;
+            box-shadow: 0 0 5px #fff, 0 0 10px #fff;
+        }
+        @keyframes twinkle {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes star-fade {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 0.8; transform: scale(1); }
+        }
+
+        /* القلوب الطائرة النيون */
+        .floating-hearts {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1;
+        }
+        .heart {
+            position: absolute; bottom: -50px;
+            animation: heart-fly 8s linear infinite; opacity: 0;
+            filter: drop-shadow(0 0 10px #ff0055);
+            color: #ff0055;
+            font-size: 25px;
+        }
+        @keyframes heart-fly {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.5; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* صندوق الرسالة الرئيسي */
+        .message-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(188, 19, 254, 0.3);
+            z-index: 2;
+            animation: fadeInScale 1.5s ease-out forwards;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .message-box h1 {
+            font-family: 'Amiri', serif;
+            font-size: 3.5rem;
+            color: #bc13fe;
+            text-shadow: 0 0 15px #bc13fe;
+            margin-bottom: 25px;
+        }
+
+        .message-box p {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.6rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+            min-height: 100px; /* مساحة احتياطية للكلام */
+            overflow: hidden;
+            border-right: 3px solid #ff0055; /* تأثير الكتابة */
+            white-space: nowrap;
+            margin: 0 auto;
+            max-width: 90%;
+            animation: typing 0.0s steps(40, end) forwards; /* هيتغير بالـ JS */
+            padding-right: 5px;
+        }
+
+        /* المؤشر النيون بتاع الكتابة */
+        .message-box p::after {
+            content: '|';
+            display: inline-block;
+            animation: blink-caret .75s step-end infinite;
+            vertical-align: bottom;
+            color: #ff0055;
+            margin-right: 5px;
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #ff0055; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-background" id="stars"></div>
+    <div class="floating-hearts" id="hearts"></div>
+
+    <div class="message-box">
+        <h1>رسالة من أعماق القلب</h1>
+        <p id="typed-message"></p>
+    </div>
+
+    <script>
+        // كود النجوم الخلفية
+        const starsContainer = document.getElementById('stars');
+        function createStar() {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.width = star.style.height = (Math.random() * 3 + 1) + 'px';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.animationDelay = (Math.random() * 5) + 's';
+            starsContainer.appendChild(star);
+            setTimeout(() => star.remove(), 5000);
+        }
+        setInterval(createStar, 300);
+
+        // كود القلوب الطائرة
+        const heartsContainer = document.getElementById('hearts');
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = (Math.random() * 5) + 's';
+            heartsContainer.appendChild(heart);
+            setTimeout(() => heart.remove(), 8000);
+        }
+        setInterval(createHeart, 400);
+
+        // كود رسالة الحب اللي بتظهر حرف حرف
+        const messageElement = document.getElementById('typed-message');
+        const messages = [
+            "أنتِ النور الذي أضاء دربي، واللحن الذي يطرب قلبي.",
+            "وجودكِ بجانبي، يمنحني قوةً لا حدود لها، وحباً لا ينتهي.",
+            "كل لحظة معكِ هي هدية، وكل كلمة منكِ هي حياة.",
+            "قدري الجميل أن ألقاكِ، وسعادتي الأبدية أن أحيا بقربكِ.",
+            "أنتِ حلمي، وأنتِ واقعي، وأنتِ أجمل ما في كوني."
+        ];
+        let messageIndex = 0;
+        let charIndex = 0;
+        let typingDelay = 80; /* سرعة الكتابة */
+        let pauseDelay = 2000; /* وقفة بعد كل رسالة */
+
+        function typeMessage() {
+            if (messageIndex < messages.length) {
+                if (charIndex < messages[messageIndex].length) {
+                    messageElement.textContent += messages[messageIndex].charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeMessage, typingDelay);
+                } else {
+                    setTimeout(() => {
+                        messageElement.textContent = '';
+                        charIndex = 0;
+                        messageIndex++;
+                        if (messageIndex === messages.length) {
+                            messageIndex = 0; // عشان الرسائل تتعاد
+                        }
+                        typeMessage();
+                    }, pauseDelay);
+                }
+            }
+        }
+
+        typeMessage(); // ابدأ الكتابة
+    </script>
+</body>
+</html>

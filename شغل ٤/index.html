@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مملكة سيلا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #bc13fe;
+            --secondary-color: #ff0055;
+            --glass-bg: rgba(255, 255, 255, 0.07);
+        }
+
+        body {
+            margin: 0; padding: 0;
+            background-color: #000;
+            /* خلفية سديم متحركة ببطء */
+            background: radial-gradient(circle at 20% 30%, #1a002a 0%, #000 50%),
+                        radial-gradient(circle at 80% 70%, #2a0015 0%, #000 50%);
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* لوجو التاج الملكي */
+        .royal-header {
+            text-align: center;
+            padding: 60px 0;
+            animation: fadeIn 2s ease-in;
+        }
+        .crown { font-size: 4rem; display: block; filter: drop-shadow(0 0 15px var(--primary-color)); }
+        .royal-title { 
+            font-family: 'Amiri', serif;
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, #fff, var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* العناصر الطائرة */
+        .floating-elements {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+        .element {
+            position: absolute; bottom: -50px;
+            animation: fly 6s linear infinite; opacity: 0;
+        }
+        @keyframes fly {
+            0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-110vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            perspective: 2500px;
+            z-index: 1;
+        }
+
+        /* كارت الصورة الـ 3D الملكي */
+        .photo-card {
+            width: 320px;
+            height: 320px;
+            border-radius: 50% 50% 10px 10px; /* شكل مميز وفخم */
+            border: 5px solid var(--primary-color);
+            box-shadow: 0 15px 60px rgba(188, 19, 254, 0.4);
+            object-fit: cover;
+            margin-bottom: 30px;
+            
+            /* حالة الـ 3D قبل الظهور */
+            opacity: 0;
+            transform: translateZ(-1000px) rotateX(45deg) scale(0.1);
+            transition: all 1.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .photo-card.reveal {
+            opacity: 1;
+            transform: translateZ(0) rotateX(0deg) scale(1);
+        }
+
+        h2 {
+            font-family: 'Amiri', serif;
+            font-size: 3rem;
+            color: #fff;
+            text-shadow: 0 0 15px var(--primary-color);
+            margin: 10px 0;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: 1s ease-out 0.8s;
+        }
+
+        .photo-card.reveal + h2 { opacity: 1; transform: scale(1); }
+
+        .love-text {
+            font-size: 1.4rem;
+            max-width: 80%;
+            text-align: center;
+            background: var(--glass-bg);
+            padding: 20px 40px;
+            border-radius: 15px;
+            border-right: 4px solid var(--secondary-color);
+            backdrop-filter: blur(12px);
+            opacity: 0;
+            transform: translateX(50px);
+            transition: 1.2s ease-out 1s;
+        }
+
+        .photo-card.reveal ~ .love-text { opacity: 1; transform: translateX(0); }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 30px;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce { 0%, 100% { bottom: 30px; opacity: 0.5; } 50% { bottom: 50px; opacity: 1; } }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="floating-elements" id="elements"></div>
+
+    <header class="royal-header">
+        <span class="crown">👑</span>
+        <h1 class="royal-title">مملكة سيلا الخاصة</h1>
+    </header>
+
+    <section>
+        <img src="/كلام ليها/IMG-20260131-WA0005.jpg" class="photo-card">
+        <h2>سحر عيونك</h2>
+        <p class="love-text">في عيونك يا سيلا، قرأتُ قصائدَ لم يكتبها شعراءُ الأرضِ قط، رأيتُ وطناً لم أكن أعلمُ بوجودِه. ❤️</p>
+        <div class="scroll-hint">انزلي لترَي المزيد ⬇️</div>
+    </section>
+
+    <section>
+        <img src="/كلام ليها/IMG-20260202-WA0012.jpg" class="photo-card" style="border-color: var(--secondary-color); box-shadow: 0 15px 60px rgba(255, 0, 85, 0.4);">
+        <h2>عزةُ الروح</h2>
+        <p class="love-text">أنتِ الأمانُ الذي غمرني بعد ضياع، والحنانُ الذي رممَ ما كُسر في قلبي. 💋</p>
+    </section>
+
+    <section>
+        <img src="/كلام ليها/IMG-20260129-WA0061.jpg" class="photo-card">
+        <h2>ضحكتكِ حياة</h2>
+        <p class="love-text">ضحكتكِ هي الضوءُ الذي يُشرق في عتمة أيامي، هي الحياةُ التي تستحقُ أن تُعاش. ✨</p>
+    </section>
+
+    <section>
+        <div style="font-size: 5rem; filter: drop-shadow(0 0 20px var(--secondary-color));">❤️💍👑</div>
+        <h2 style="opacity: 1; transform: none; font-size: 4rem;">عشقٌ أبدي</h2>
+        <p class="love-text" style="opacity: 1; transform: none; border-left: 4px solid var(--primary-color); border-right: none;">
+            سأبقى أحبكِ حتى يتوقف النبض، وتبقى ذكراكِ هي العطر الذي أتنفسه.. أنتِ لي كل شيء. 👑
+        </p>
+    </section>
+
+    <script>
+        // مراقب السكرول لتفعيل حركة الـ 3D
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal');
+                }
+            });
+        }, { threshold: 0.4 });
+
+        document.querySelectorAll('.photo-card').forEach((card) => observer.observe(card));
+
+        // العناصر الطائرة (قلوب وجواهر)
+        const container = document.getElementById('elements');
+        const items = ['❤️', '💍', '💜', '💎', '✨'];
+        function createItem() {
+            const item = document.createElement('div');
+            item.classList.add('element');
+            item.innerHTML = items[Math.floor(Math.random() * items.length)];
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            item.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            container.appendChild(item);
+            setTimeout(() => { item.remove(); }, 6000);
+        }
+        setInterval(createItem, 250);
+    </script>
+</body>
+</html>

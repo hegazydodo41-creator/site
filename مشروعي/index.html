@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قلبي يناديكِ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-purple: #bc13fe;
+            --neon-gold: #ffd700;
+            --neon-red: #ff0055;
+            --card-bg: rgba(20, 0, 30, 0.9);
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #1a002a 0%, #000 100%);
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* خلفية العناصر المتوهجة */
+        #bg-elements-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            background: transparent;
+        }
+
+        .bg-icon {
+            position: absolute;
+            animation: float-bg 10s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+            opacity: 0.6;
+        }
+
+        @keyframes float-bg {
+            0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-20vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        /* حاوية المربعات (المركزية) */
+        #container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+            perspective: 1500px;
+            pointer-events: none; /* عشان الضغط يوصل للبودي */
+        }
+
+        /* تصميم المربع الرئيسي */
+        .love-card {
+            position: absolute;
+            width: 85%;
+            max-width: 350px;
+            padding: 30px;
+            background: var(--card-bg);
+            border: 3px solid var(--neon-purple);
+            border-radius: 25px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 60px rgba(188, 19, 254, 0.6);
+            text-align: center;
+            opacity: 0;
+            animation: spawnCenter 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.2) forwards;
+        }
+
+        @keyframes spawnCenter {
+            0% { transform: translateZ(-500px) scale(0.5) rotateY(20deg); opacity: 0; }
+            100% { transform: translateZ(0) scale(1) rotateY(0deg); opacity: 1; }
+        }
+
+        /* تأثير الفلاش عند الضغط */
+        .flash-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            z-index: 1;
+            pointer-events: none;
+            animation: flashEffect 0.3s ease-out;
+        }
+        @keyframes flashEffect {
+            0% { opacity: 0.5; }
+            100% { opacity: 0; }
+        }
+
+        h2 {
+            font-family: 'Amiri', serif;
+            color: var(--neon-gold);
+            font-size: 2.2rem;
+            margin: 0 0 15px 0;
+            text-shadow: 0 0 15px var(--neon-gold);
+        }
+
+        p {
+            color: #fff;
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .instruction {
+            position: fixed;
+            bottom: 40px; width: 100%;
+            text-align: center;
+            color: #fff;
+            font-size: 1.2rem;
+            z-index: 10;
+            opacity: 0.8;
+            pointer-events: none;
+            text-shadow: 0 0 10px var(--neon-purple);
+        }
+    </style>
+</head>
+<body onclick="createCard(event)">
+
+    <div id="bg-elements-container"></div>
+    <div class="instruction">المسي الشاشة لتكتشفي ما بقلبي.. ✨</div>
+    <div id="container"></div>
+
+    <script>
+        const bgElementsContainer = document.getElementById('bg-elements-container');
+        const container = document.getElementById('container');
+        let currentCard = null;
+
+        const messages = [
+            {t: "أنتِ قدري", p: "أجمل صدفة غيرت مجرى حياتي، أنتِ حلمي الذي تحقق."},
+            {t: "نبض قلبي", p: "كل دقة في قلبي تنادي باسمك، أنتِ لحن الحياة."},
+            {t: "نوري الساطع", p: "ضحكتكِ هي الشمس التي تبدد ظلام أيامي، ونوركِ يهدي دربي."},
+            {t: "وعدي الأبدي", p: "سأبقى أحبكِ في كل يوم وكأنها المرة الأولى، إلى الأبد."},
+            {t: "وطني وكياني", p: "وجدتُ في حنانكِ وطناً حين كان العالم كله غربة، أنتِ أماني."},
+            {t: "حلمٌ جميل", p: "أنتِ الحقيقة الوحيدة التي تمنيتها، وأجمل ما في كوني."},
+            {t: "كل ما أملك", p: "أنتِ روحي، أنتِ عيني، أنتِ كل ما أملك في هذه الدنيا."},
+            {t: "سعادتي", p: "وجودكِ بجانبي هو سر سعادتي، ومصدر بهجتي التي لا تنتهي."},
+        ];
+
+        const bgIcons = [
+            {char: '❤️', color: '#ff0055', shadow: 'rgba(255, 0, 85, 0.5)'},
+            {char: '💋', color: '#ff0055', shadow: 'rgba(255, 0, 85, 0.5)'},
+            {char: '✨', color: '#ffd700', shadow: 'rgba(255, 215, 0, 0.5)'},
+            {char: '💍', color: '#ffd700', shadow: 'rgba(255, 215, 0, 0.5)'},
+            {char: '💜', color: '#bc13fe', shadow: 'rgba(188, 19, 254, 0.5)'},
+        ];
+
+        // إنشاء عناصر الخلفية
+        function createBgIcon() {
+            const iconData = bgIcons[Math.floor(Math.random() * bgIcons.length)];
+            const icon = document.createElement('div');
+            icon.classList.add('bg-icon');
+            icon.innerHTML = iconData.char;
+            icon.style.color = iconData.color;
+            icon.style.filter = `drop-shadow(0 0 10px ${iconData.shadow})`;
+            icon.style.left = Math.random() * 100 + 'vw';
+            icon.style.fontSize = Math.random() * 40 + 20 + 'px';
+            icon.style.animationDelay = Math.random() * 5 + 's';
+            bgElementsContainer.appendChild(icon);
+            setTimeout(() => icon.remove(), 10000);
+        }
+        setInterval(createBgIcon, 200); // تظهر الأيقونات بسرعة
+
+        function createCard(e) {
+            // تأثير فلاش خفيف عند الضغط
+            const flash = document.createElement('div');
+            flash.className = 'flash-overlay';
+            document.body.appendChild(flash);
+            setTimeout(() => flash.remove(), 300);
+
+            // إزالة الكارت القديم إذا كان موجوداً
+            if (currentCard) {
+                currentCard.remove();
+            }
+
+            const msg = messages[Math.floor(Math.random() * messages.length)];
+            const card = document.createElement('div');
+            card.className = 'love-card';
+            card.innerHTML = `<h2>${msg.t}</h2><p>${msg.p}</p>`;
+            
+            container.appendChild(card);
+            currentCard = card; // حفظ الكارت الحالي
+        }
+    </script>
+</body>
+</html>
